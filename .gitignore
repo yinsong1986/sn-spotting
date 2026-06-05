@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Experiment artifacts (large: checkpoints, predictions, logs)
+solution/runs/
+*.pth.tar
+
+# Local data / env
+/home/ubuntu/SoccerNet

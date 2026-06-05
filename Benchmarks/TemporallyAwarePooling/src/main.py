@@ -63,7 +63,7 @@ def main(args):
                                     weight_decay=0, amsgrad=False)
 
 
-        scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, 'min', verbose=True, patience=args.patience)
+        scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(optimizer, 'min', patience=args.patience)
 
         # start training
         trainer(train_loader, val_loader, val_metric_loader, 
@@ -72,7 +72,7 @@ def main(args):
                 max_epochs=args.max_epochs, evaluation_frequency=args.evaluation_frequency)
 
     # For the best model only
-    checkpoint = torch.load(os.path.join("models", args.model_name, "model.pth.tar"))
+    checkpoint = torch.load(os.path.join("models", args.model_name, "model.pth.tar"), weights_only=False)
     model.load_state_dict(checkpoint['state_dict'])
 
     # test on multiple splits [test/challenge]
